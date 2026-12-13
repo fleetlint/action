@@ -55,7 +55,11 @@ else
 fi
 
 if [ "$ext" = zip ]; then
-  unzip -oq "$archive"
+  if command -v unzip >/dev/null; then
+    unzip -oq "$archive"
+  else # newer Windows runner images have no unzip; Windows' own tar reads zip archives
+    "$(cygpath "$SYSTEMROOT")/System32/tar.exe" -xf "$archive"
+  fi
 else
   tar -xzf "$archive"
 fi
