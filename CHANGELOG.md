@@ -5,6 +5,10 @@ Format: Keep a Changelog. Versioning: Semantic Versioning, independent of fleetl
 
 ## [Unreleased]
 
+### Fixed
+
+- Windows runners without `unzip` (current `windows-latest` images) failed with `unzip: command not found`; the archive is now unpacked with Windows' own `tar`.
+
 ## [0.2.0] - 2026-11-15
 
 ### Changed
