@@ -1,3 +1,11 @@
 version: 1
 extends:
   - fleetlint:recommended
+facts:
+  tier: 1
+  visibility: public
+overrides:
+  changelog/generator-configured: { enabled: false, reason: "the changelog is written by hand" }
+  ci/sast: { enabled: false, reason: "three shell scripts; shellcheck and actionlint cover them" }
+  docs/adr-directory: { enabled: false, reason: "one small action; the README explains the decisions" }
+  quality/duplication-gate: { enabled: false, reason: "three short scripts, nothing to duplicate" }

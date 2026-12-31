@@ -5,6 +5,9 @@ on:
   pull_request:
 permissions:
   contents: read
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   action:
     strategy:
@@ -27,41 +30,9 @@ jobs:
         run: |
           test -n "${{ steps.fleetlint.outputs.version }}"
           test -s "$RUNNER_TEMP/fleetlint.sarif"
-      - name: pr refuses to run without a token, and pull requests only check
+      - name: The scripts, with the release just installed
         shell: bash
-        env:
-          INPUT_PATH: .
-          INPUT_REF: main
-          INPUT_DEFAULT_BRANCH: main
-          FLEETLINT_TOKEN: ""
-        run: |
-          if INPUT_EVENT=push ./pr.sh >"$RUNNER_TEMP/pr.log" 2>&1; then exit 1; fi
-          grep -q "needs a token" "$RUNNER_TEMP/pr.log"
-          INPUT_EVENT=pull_request ./pr.sh | grep -q "only checks"
-          INPUT_EVENT=push INPUT_REF=feature ./pr.sh | grep -q "only runs of main"
-      - name: annotations name files from the workspace's root
+        run: test/run.sh
+      - name: Annotations name files from the workspace's root
         shell: bash
         run: test/paths.sh
-      - name: an onboarding run is not gated
-        shell: bash
-        env:
-          INPUT_PATH: .
-          INPUT_FAIL_ON: info
-          INPUT_ANNOTATIONS: "false"
-          INPUT_SUMMARY: "false"
-          INPUT_SARIF_FILE: ""
-          INPUT_GATE: "false"
-        run: ./check.sh | grep -q "not gated"
-      - name: annotations auto annotate on GitHub only
-        shell: bash
-        env:
-          INPUT_PATH: .
-          INPUT_FAIL_ON: never
-          INPUT_ANNOTATIONS: auto
-          INPUT_SUMMARY: "false"
-          INPUT_SARIF_FILE: ""
-        run: |
-          ./check.sh >"$RUNNER_TEMP/github.log"
-          grep -q '^::' "$RUNNER_TEMP/github.log"
-          FORGEJO_ACTIONS=true ./check.sh >"$RUNNER_TEMP/forgejo.log"
-          if grep -q '^::' "$RUNNER_TEMP/forgejo.log"; then exit 1; fi

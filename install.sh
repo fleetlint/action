@@ -14,12 +14,18 @@ case "$RUNNER_OS" in
   Linux) os=linux ext=tar.gz ;;
   macOS) os=darwin ext=tar.gz ;;
   Windows) os=windows ext=zip ;;
-  *) echo "::error::fleetlint has no build for runner OS $RUNNER_OS"; exit 1 ;;
+  *)
+    echo "::error::fleetlint has no build for runner OS $RUNNER_OS"
+    exit 1
+    ;;
 esac
 case "$RUNNER_ARCH" in
   X64) arch=amd64 ;;
   ARM64) arch=arm64 ;;
-  *) echo "::error::fleetlint has no build for runner architecture $RUNNER_ARCH"; exit 1 ;;
+  *)
+    echo "::error::fleetlint has no build for runner architecture $RUNNER_ARCH"
+    exit 1
+    ;;
 esac
 
 archive="fleetlint_${v}_${os}_${arch}.${ext}"
@@ -44,7 +50,10 @@ case "$INPUT_VERIFY" in
     fi
     ;;
   checksum) ;;
-  *) echo "::error::verify must be auto, cosign or checksum, not $INPUT_VERIFY"; exit 1 ;;
+  *)
+    echo "::error::verify must be auto, cosign or checksum, not $INPUT_VERIFY"
+    exit 1
+    ;;
 esac
 
 line=$(grep " $archive\$" checksums.txt)
