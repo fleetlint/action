@@ -5,6 +5,12 @@ Format: Keep a Changelog. Versioning: Semantic Versioning, independent of fleetl
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-31
+
+### Changed
+
+- Installs fleetlint v0.12.0 by default (v0.2.0 installed v0.11.0). Since then Terraform, Helm, Ansible, Swift and Elixir are stacks, and `fix` writes task runner files with working commands. A tier, stack list, task runner or rule override set for a directory both under `scopes:` and in its nested file is a configuration error, as are settings a scope never read; subprojects two directories down are checked, so a repository without `scopes:` may report more. Set `version` to stay on an older release.
+
 ### Fixed
 
 - Windows runners without `unzip` (current `windows-latest` images) failed with `unzip: command not found`; the archive is now unpacked with Windows' own `tar`.
