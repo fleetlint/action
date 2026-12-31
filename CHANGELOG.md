@@ -8,6 +8,7 @@ Format: Keep a Changelog. Versioning: Semantic Versioning, independent of fleetl
 ### Fixed
 
 - Windows runners without `unzip` (current `windows-latest` images) failed with `unzip: command not found`; the archive is now unpacked with Windows' own `tar`.
+- Annotations of a finding in a subproject name its file from the workspace's root, and so do those of a run with `path` set to a directory inside the repository, with fleetlint v0.12.0 and newer too. Before, they pointed to files that do not exist.
 
 ## [0.2.0] - 2026-11-15
 
