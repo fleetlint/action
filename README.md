@@ -2,6 +2,10 @@
 
 Runs [fleetlint](https://fleetlint.org) in GitHub Actions (and Gitea or Forgejo Actions): installs a verified release, annotates every finding, writes the report into the job summary and fails the step at the severity you choose.
 
+## Quickstart
+
+Add this as `.github/workflows/fleetlint.yml`:
+
 ```yaml
 name: fleetlint
 on: [push, pull_request]
@@ -112,6 +116,14 @@ jobs:
 
 Tested on Forgejo 17.0 with runner 13.2 (check, job summary, the onboarding and the fixes pull request, and a second run updating it). Gitea runs the same commands but is not tested.
 
+## Architecture
+
+`action.yml` is a composite action: it passes the inputs as environment variables to three bash scripts, so nothing is built and the code that runs is the code in the tag.
+
+- `install.sh` downloads the fleetlint release for the runner, verifies it and puts it on PATH.
+- `pr.sh` opens or updates the pull request, on runs of the default branch with `pr: true`.
+- `check.sh` writes the annotations, the job summary and the SARIF file, then fails the step at `fail-on`. An onboarding run skips that last part.
+
 ## Releases
 
 The action has its own versions (semantic versioning, [CHANGELOG.md](CHANGELOG.md)), independent of fleetlint's. Each pins a fleetlint release as the `version` default; Renovate bumps it, and a release of the action follows. Pin the action by tag or commit SHA and override `version` to run another fleetlint release. Tags and releases are immutable.
@@ -121,3 +133,7 @@ The action has its own versions (semantic versioning, [CHANGELOG.md](CHANGELOG.m
 | v0.3.0 | fleetlint v0.12.0 | `pr`: fleetlint 0.9.0 or newer |
 | v0.2.0 | fleetlint v0.11.0 | `pr`: fleetlint 0.9.0 or newer |
 | v0.1.0 | fleetlint v0.9.0 | `pr`: fleetlint 0.9.0 or newer |
+
+## Contribute
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
