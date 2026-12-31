@@ -39,6 +39,9 @@ jobs:
           grep -q "needs a token" "$RUNNER_TEMP/pr.log"
           INPUT_EVENT=pull_request ./pr.sh | grep -q "only checks"
           INPUT_EVENT=push INPUT_REF=feature ./pr.sh | grep -q "only runs of main"
+      - name: annotations name files from the workspace's root
+        shell: bash
+        run: test/paths.sh
       - name: an onboarding run is not gated
         shell: bash
         env:
